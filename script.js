@@ -1,105 +1,81 @@
-const helloButton = document.querySelector("#helloButton");
-const message = document.querySelector("#message");
-const blogToggle = document.querySelector("#blogToggle");
-const blogSection = document.querySelector("#blog");
-const closeBlogButton = document.querySelector("#closeBlogButton");
 const blogStatus = document.querySelector("#blogStatus");
 const blogList = document.querySelector("#blogList");
+const projectStatus = document.querySelector("#projectStatus");
+const projectList = document.querySelector("#projectList");
 
-let blogPostsLoaded = false;
-
-const fallbackPosts = [
-  {
-    slug: "sample-post",
-    title: "Sample Blog Post",
-    date: "2026-06-29",
-    description: "A first example post generated from a LaTeX file.",
-    file: "blog/posts/sample-post.tex",
-    url: "blog/post.html?post=sample-post",
-  },
-];
-
-if (helloButton && message) {
-  helloButton.addEventListener("click", () => {
-    message.textContent = "Your JavaScript is working!";
-  });
-}
-
-if (blogToggle && blogSection) {
-  blogToggle.addEventListener("click", async (event) => {
-    event.preventDefault();
-
-    if (blogSection.classList.contains("is-hidden")) {
-      await openBlog();
-    } else {
-      closeBlog();
-    }
-  });
-}
-
-if (closeBlogButton) {
-  closeBlogButton.addEventListener("click", closeBlog);
-}
-
-async function openBlog() {
-  blogSection.classList.remove("is-hidden");
-  blogToggle.setAttribute("aria-expanded", "true");
-  blogSection.scrollIntoView({ behavior: "smooth" });
-  await loadBlogPosts();
-}
-
-function closeBlog() {
-  blogSection.classList.add("is-hidden");
-  blogToggle.setAttribute("aria-expanded", "false");
-}
-
-async function loadBlogPosts() {
-  if (blogPostsLoaded) {
-    return;
-  }
-
+async function loadEntries(path, list, status, render, emptyText, errorText) {
   try {
-    const response = await fetch("blog/posts.json");
+    const response = await fetch(path, { cache: "no-cache" });
+    if (!response.ok) throw new Error("Could not load " + path);
+    const entries = await response.json();
+    if (!Array.isArray(entries)) throw new Error("Expected a JSON array");
 
-    if (!response.ok) {
-      throw new Error("Could not load blog/posts.json");
-    }
-
-    const posts = await response.json();
-    renderBlogPosts(posts);
-    blogPostsLoaded = true;
+    list.replaceChildren();
+    entries.forEach((entry) => {
+      if (entry && typeof entry.title === "string") list.appendChild(render(entry));
+    });
+    status.textContent = list.children.length ? "" : emptyText;
+    status.hidden = Boolean(list.children.length);
   } catch (error) {
-    renderBlogPosts(fallbackPosts);
-    blogStatus.textContent = "Showing sample posts. If you opened this with file://, use GitHub Pages or a local server to load blog/posts.json.";
-    blogPostsLoaded = true;
+    console.error(error);
+    status.textContent = errorText;
+    status.hidden = false;
   }
 }
 
-function renderBlogPosts(posts) {
-  blogList.innerHTML = "";
-
-  if (!posts.length) {
-    blogStatus.textContent = "No blog posts yet.";
-    return;
+function safeLink(value, fallback) {
+  if (typeof value === "string" && value.trim()) {
+    try {
+      const url = new URL(value, window.location.href);
+      if (url.protocol === "https:" || url.protocol === "http:") return url.href;
+    } catch (error) {
+      // Use the default URL or an unlinked project.
+    }
   }
-
-  blogStatus.textContent = "";
-
-  posts.forEach((post) => {
-    const postLink = document.createElement("a");
-    const postTitle = document.createElement("h3");
-    const postDate = document.createElement("p");
-    const postDescription = document.createElement("p");
-
-    postLink.className = "blog-post";
-    postLink.href = post.url || `blog/post.html?post=${encodeURIComponent(post.slug)}`;
-
-    postTitle.textContent = post.title;
-    postDate.className = "blog-meta";
-    postDate.textContent = post.date;
-    postDescription.textContent = post.description;
-
-    postLink.append(postTitle, postDate, postDescription);
-    blogList.appendChild(postLink);
-  });
+  return fallback;
 }
+
+function renderBlogPost(post) {
+  const card = document.createElement("a");
+  const title = document.createElement("h3");
+  const date = document.createElement("p");
+  const description = document.createElement("p");
+
+  card.className = "blog-post";
+  card.href = safeLink(post.url, "blog/post.html?post=" + encodeURIComponent(post.slug || ""));
+  title.textContent = post.title;
+  date.className = "blog-meta";
+  date.textContent = post.date || "";
+  description.textContent = post.description || "";
+
+  card.append(title);
+  if (post.date) card.append(date);
+  if (post.description) card.append(description);
+  return card;
+}
+
+function renderProject(project) {
+  const card = document.createElement("article");
+  const title = document.createElement("h3");
+  const description = document.createElement("p");
+  const url = safeLink(project.url, "");
+
+  card.className = "project-card";
+  if (url) {
+    const link = document.createElement("a");
+    link.href = url;
+    link.textContent = project.title;
+    title.appendChild(link);
+  } else {
+    title.textContent = project.title;
+  }
+  description.textContent = project.description || "";
+  card.append(title);
+  if (project.description) card.append(description);
+  return card;
+}
+
+loadEntries("blog/posts.json", blogList, blogStatus, renderBlogPost,
+  "No blog posts published yet.", "Could not load blog posts. Please try again later.");
+loadEntries("projects.json", projectList, projectStatus, renderProject,
+  "No projects published yet.", "Could not load projects. Please try again later.");

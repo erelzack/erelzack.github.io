@@ -3,17 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My GitHub Page</title>
+  <meta name="description" content="A physics blog for curious exploration, sharing knowledge, and ongoing projects.">
+  <title>Scattering Bite-sized Physics</title>
   <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
 </head>
 <body>
   <header class="site-header">
-    <nav>
-      <h1>My Site</h1>
+    <nav aria-label="Main navigation">
+      <a class="site-brand" href="index.html">Scattering Bite-sized Physics</a>
       <div class="nav-links">
-        <a href="#about">About</a>
+        <a href="#blog">Blog</a>
         <a href="#projects">Projects</a>
-        <a href="#blog" id="blogToggle" aria-expanded="false" aria-controls="blog">Blog</a>
+        <a href="#about">About</a>
         <a href="#contact">Contact</a>
       </div>
     </nav>
@@ -21,54 +23,38 @@
 
   <main>
     <section class="hero">
-      <h2>Hi, I'm Erel</h2>
-      <p>This is a simple starter site for GitHub Pages.</p>
-      <button id="helloButton">Click me</button>
-      <p id="message"></p>
+      <h1>Scattering Bite Sized Physics</h1>
+      <p>Hi, my name is Erel and I'm a physics student in Technion. This is the main page of the physics blog and projects site. I Intend to share some blog posts about interesting ideas, and under projects I may release current ongoing projects in academia, or in general.</p>
     </section>
 
-    <section id="about" class="section">
-      <h2>About</h2>
-      <p>Write a short introduction about yourself here.</p>
+    <section id="blog" class="section blog-section" aria-labelledby="blogHeading">
+      <h2 id="blogHeading">Blog</h2>
+      <p id="blogStatus" class="blog-status" role="status">Loading posts...</p>
+      <div id="blogList" class="blog-list"></div>
     </section>
 
-    <section id="projects" class="section">
-      <h2>Projects</h2>
-      <div class="project-grid">
-        <article class="project-card">
-          <h3>Project One</h3>
-          <p>A short description of your project.</p>
-        </article>
-        <article class="project-card">
-          <h3>Project Two</h3>
-          <p>A short description of another project.</p>
-        </article>
-      </div>
+    <section id="projects" class="section" aria-labelledby="projectsHeading">
+      <h2 id="projectsHeading">Projects</h2>
+      <p id="projectStatus" class="blog-status" role="status">Loading projects...</p>
+      <div id="projectList" class="project-grid"></div>
     </section>
 
-    <section id="blog" class="section blog-section is-hidden">
-      <div class="section-heading">
-        <div>
-          <h2>Blog</h2>
-          <p>Notes, short explanations, and posts.</p>
-        </div>
-        <button id="closeBlogButton" class="secondary-button" type="button">Close</button>
-      </div>
-
-      <div id="blogStatus" class="blog-status">Loading posts...</div>
-      <div id="blogList" class="blog-list" aria-live="polite"></div>
+    <section id="about" class="section" aria-labelledby="aboutHeading">
+      <h2 id="aboutHeading">About</h2>
+      <p>This blog site is intended for curious exploration and sharing of knowledge. I personally like doing and sharing physics, and I hope everyone can have some fruitful time diving in the blog's contents and ignite ideas of your own, as well as the physical or abstract thinking. My contact details are attached below for discussions.</p>
     </section>
 
-    <section id="contact" class="section">
-      <h2>Contact</h2>
-      <p>Email: your.email@example.com</p>
+    <section id="contact" class="section" aria-labelledby="contactHeading">
+      <h2 id="contactHeading">Contact</h2>
+      <ul class="contact-list">
+        <li><a href="mailto:erelzack@gmail.com">erelzack@gmail.com</a></li>
+        <li><a href="mailto:erel.zack@campus.technion.ac.il">erel.zack@campus.technion.ac.il</a></li>
+      </ul>
     </section>
   </main>
 
   <footer>
     <p>&copy; 2026 Erel Zack</p>
   </footer>
-
-  <script src="script.js"></script>
 </body>
 </html>
