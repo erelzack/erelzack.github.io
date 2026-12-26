@@ -14,5 +14,13 @@
     "description": "A 2nd try",
     "file": "posts/second-post.tex",
     "url": "blog/post.html?post=second-post"
+  },
+  {
+    "slug": "third-post",
+    "title": "Dark Stars and Entropy",
+    "date": "2026-12-26",
+    "description": "A little dive into the interesting predecessors of Black Holes what information we could obtain from them",
+    "file": "posts/DarkStars.tex",
+    "url": "blog/post.html?post=dark-stars"
   }
 ]
