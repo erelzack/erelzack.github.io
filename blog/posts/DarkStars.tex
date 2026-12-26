@@ -1,0 +1,195 @@
+%% LyX 2.4.0~RC3 created this file.  For more info, see https://www.lyx.org/.
+%% Do not edit unless you really know what you are doing.
+\documentclass[american]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage{babel}
+\begin{document}
+I want to explore a classical topic that is much of an interest for
+old Newtonian physics as well to more modern physics. In the 19th
+century it was given a name: ``Newtonian dark stars''.
+
+Today we call them, ``Black Holes''.
+
+What I want to explore is how those Newtonian Era objects behave for
+some simple cases we can theoretically test, and then compare them
+to more modern results. I think it is a fascinating topic, albeit
+I'm not related to astrophysics or relativity in any much sense, the
+beautiful subject of general relativity, at least it's tools, appears
+even in the seemingly far away topic of quantum entanglement, which
+I'm currently interested in, and thus I consider this topic even more
+interesting per say.
+
+\section{Classical Dark Stars}
+
+A dark star is some star, which is a heavy spherical object for our
+model, so first, it emits light through it's nuclear fuel, and secondly
+it traps the light particles.\\
+The ancient times did not put much emphasis on understanding the emission
+of light of stars and stars formation, these were made possible more
+recently using our measurement devices.\\
+Newtonian mechanics gives us the simple gravitational potential
+\[
+U(r)=-\frac{GM}{r}
+\]
+
+Where $r$ is the distance from the center of the star and $G$ is
+some constant, $M$ is the mass of the star.
+
+What we want to know is if a light ray is shot from the surface of
+the star, at which radius of the star will it be pooled back and wont
+reach infinitely far away?
+
+As we know today, it cannot be described classically, since special
+relativity demands that light has no mass.
+
+Using this ignorance, if the light ray, or anything else travels at
+speed $c$ or less wont be able to escape at a critical radius, we
+use energy conservation to see at which radius any object (which cant
+be faster then light), cant escape to infinity:
+\begin{align*}
+E_{\infty}=0=mU(R & \to\infty)+=\frac{1}{2}mc^{2}+mU(R_{crit})=E_{R_{crit}}\\
+0+ & \frac{GM}{R_{crit}}m=\frac{1}{2}mc^{2}\\
+\Rightarrow & R_{crit}=\frac{2GM}{c^{2}}
+\end{align*}
+
+This is a critical radius of this star, for any value less or equal
+to it, anything not bypassing the speed of light is confined to some
+radius less then infinity which cant be observed by some observer
+far enough. And not so by incident, it is also named the Schwartzschild
+radius in the modern context, which appears in Black Holes.
+
+\section{Moving things nearby}
+
+OK, so light cant escape from the surface to infinity, and light behaves
+completely unlike special relativity, it has a mass, it can accelerate,
+slow down etc.
+
+So what experiment might be very useful? throwing things at our star.
+
+We take an object of some mass and throw it towards the dark star,
+and imagine that it is directed a little distorted towards it's center,
+so it has angular momentum, therefore it will take some form of hyperbola
+trajectory if it has enough energy to unbound, or will take an ellipse
+or circular trajectory if bound.
+
+This is the Newtonian expected normal result. But the actual universe
+would be hard to understand like so if we look at this observation
+alone.
+
+The equations of motions of a nearby body go as follows (for the reduced
+mass $\mu=\frac{m\cdot M}{M+m}$
+\[
+\mathcal{L}(r,\dot{r},\theta,\dot{\theta})=\frac{1}{2}\mu(\dot{r}^{2}+r^{2}\dot{\theta}^{2})+\frac{GM\mu}{r}=\frac{1}{2}\mu\dot{r}^{2}-\frac{L^{2}}{2\mu r^{2}}+\frac{GM\mu}{r}=T-U_{eff}
+\]
+
+This gives elliptical orbits for bound energies $T<U_{eff}$.
+
+For a light ray coming with $T\geq U_{eff}$ meaning with a velocity
+$v\geq\sqrt{\frac{2GM}{r}-\frac{L^{2}}{\mu^{2}r^{2}}}$ and bypasses
+the star, it will swing Hyperbolically.
+
+\section{Entropy}
+
+Thermodynamics dictates the second law:
+\[
+\text{The entropy in the universe always increases}
+\]
+
+meaning natural process can only decrease entropy if we connect them
+to a big enough bath that can increase by even more entropy.
+
+An equivalent saying is
+\[
+\text{if we join two thermodynamic systems, each in equilibrium with itself, the total entropy of the system will be equal or increase}
+\]
+
+Suppose our system absorbs heat, meaning it's internal energy will
+rise by the first law:
+\[
+\Delta E=\delta Q-\delta W
+\]
+
+Where $\delta W$ is work done by the system, which is 0 if no elastic
+collision occurs with the light absorbed. and $\delta Q$ is the amount
+of heat absorbed in some instance.
+
+We know that entropy is related to the increase of energy by the following
+formulation:
+\[
+\Delta S=\frac{\Delta E}{T}+dS_{irr}
+\]
+
+For a thermal equilibrium system with irreversible entropy $dS_{irr}$.
+
+But now notice a fun fact, if the entropy of the star has rised, an
+outside observer, say Alex, looking from far away at the star, will
+see no information lost to the star.
+
+Let's calculate how far Alex needs to be, for $R<R_{crit}$ the radius
+of the star:
+\begin{align*}
+\frac{1}{2}mc^{2}-\frac{GMm}{R} & =-G\frac{Mm}{r_{info}}\\
+\frac{1}{r}=\frac{1}{R} & -\frac{c^{2}}{2GM}\\
+=\frac{1}{R} & -\frac{1}{R_{crit}}\\
+r_{info}= & \frac{RR_{c}}{R_{c}-R}=\frac{R}{1-\frac{R}{R_{c}}}
+\end{align*}
+
+So Alex will observe from a distance $r>r_{info}$ and will see no
+light, meaning if Alex wanted to verify the second law of thermodynamics
+he wouldnt be able to do it because the entropy is confined to the
+information radius, lets show it, suppose an object of mass $\tilde{m}$
+is launched onto the information radius that Alex cant observe, then
+in his frame:
+\[
+S_{Alex}=S_{universe}-S_{\tilde{m}}
+\]
+
+Where $S_{universe}$ is the entropy Alex can observe in the universe
+before absorbtion of the mass in the , meaning classically the entropy
+of the universe cant be verified to increase.
+
+\subsection{Heat Transfer}
+
+Suppose another star, a ``normal'' no trapping star, is placed far
+enough (out of the information radius $r_{info}$) by the dark star,
+assuming both radiate heat as their only way of energy exchange, the
+dark star can only absorb and the normal star only emit heat, define
+it as $\delta Q$ amount of heat, since they are system in equilibrium
+we can say(by the famous first law of thermodynamics): $\Delta E=0=\delta Q_{DS}+\delta Q_{S}$
+with $\delta Q_{DS}\equiv\delta Q>0$
+\begin{align*}
+\Delta S_{DS} & =\frac{\delta Q}{T_{DS}}\\
+\Delta S_{S} & =-\frac{\delta Q}{T_{S}}
+\end{align*}
+
+For $T_{DS}>T_{S}$ we can define the entropy change in the universe:
+\[
+\Delta S_{universe}=\delta Q\bigg(\frac{1}{T_{DS}}-\frac{1}{T_{S}}\bigg)<0
+\]
+
+\textit{This is a crucial paradox, the entropy of the universe decreases
+and thus we broke the second law.}
+
+Obviously it cannot really break, so what we did was making a wrong
+assumption.\\
+What was our wrong assumption, or is the law not really applicable?
+Before Special Relativity was born, we had other paradoxes of light,
+but if we stumbled upon the question of this energy exchange and universal
+entropy, we would understand that light can and must escape from this
+stars somehow, otherwise we would see a decrease in entropy in the
+universe easily.
+\begin{itemize}
+\item The first answer is that light does not communicate with gravity,
+meaning dark stars are not possible, it could be due to mass of light
+being zero or
+\item The second could be that it has a varying speed at emission, that
+is if we send a light ray from say infinity it comes back with the
+same speed, that means the process of the emission is reversible,
+but must mean we have varying (bigger than $c$) emission velocities.
+\end{itemize}
+The second concept is equivalent to time reversal $t\to-t\Rightarrow p\to-p$
+meaning a micro-reversible process that will prevent this thermodynamic
+paradox.
+\end{document}
