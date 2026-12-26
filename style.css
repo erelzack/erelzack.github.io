@@ -247,3 +247,32 @@ footer {
     flex-direction: column;
   }
 }
+
+/* Images in LaTeX posts */
+.latex-post .latex-image {
+  max-width: 100%;
+  height: auto;
+  vertical-align: middle;
+}
+
+.latex-post .latex-figure {
+  margin: 28px 0;
+  text-align: center;
+}
+
+.latex-post .latex-figure .latex-image {
+  display: block;
+  margin: 12px auto;
+}
+
+.latex-post .latex-figure figcaption {
+  margin: 10px auto 0;
+  max-width: 90%;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #4b5563;
+}
+
+.latex-post .latex-image-error {
+  color: #9b1c1c;
+}
