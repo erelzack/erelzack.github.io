@@ -35,7 +35,7 @@ async function loadPost() {
     }
 
     const tex = await texResponse.text();
-    const parsedPost = parseLatexPost(tex);
+    const parsedPost = parseLatexPost(tex, texResponse.url || new URL(post.file, window.location.href).href);
 
     document.title = post.title || parsedPost.title || "Blog Post";
     postTitle.textContent = post.title || parsedPost.title || "Untitled Post";
@@ -58,7 +58,7 @@ function showError(message) {
   postStatus.textContent = message;
 }
 
-function parseLatexPost(tex) {
+function parseLatexPost(tex, texUrl) {
   const title = readLatexCommand(tex, "title");
   const date = readLatexCommand(tex, "date");
   let body = getDocumentBody(tex);
@@ -71,7 +71,10 @@ function parseLatexPost(tex) {
     .trim();
 
   const protectedMath = protectMathBlocks(body);
-  const html = latexTextToHtml(protectedMath.text, protectedMath.math);
+  const protectedImages = protectImageBlocks(protectedMath.text, protectedMath.math, texUrl);
+  const html = restoreImageBlocks(
+    latexTextToHtml(protectedImages.text, protectedMath.math), protectedImages
+  );
 
   return { title, date, html };
 }
@@ -115,6 +118,100 @@ function protectMathBlocks(text) {
   return { text: protectedText, math };
 }
 
+// Protect figures before paragraph splitting so blank lines inside them do not
+// break the figure, and keep generated HTML out of the LaTeX text escaping pass.
+function protectImageBlocks(text, math, texUrl) {
+  const figures = [];
+  const images = [];
+  const graphicsPattern = /\\includegraphics\*?\s*(?:\[([^\]]*)\]\s*)?\{([^{}]+)\}/g;
+
+  let protectedText = text.replace(
+    /\\begin\{(figure\*?)\}(?:\s*\[[^\]]*\])?([\s\S]*?)\\end\{\1\}/g,
+    (match, environment, body) => {
+      const graphics = [...body.matchAll(graphicsPattern)];
+      if (!graphics.length) return match;
+
+      const caption = readFigureCaption(body);
+      const number = figures.filter((figure) => figure.hasCaption).length + 1;
+      const captionHtml = caption === null
+        ? ""
+        : '<figcaption>Figure ' + number + ': ' + inlineLatexToHtml(caption, math) + '</figcaption>';
+      const imageHtml = graphics.map((graphic) => graphicToHtml(graphic[1], graphic[2], texUrl)).join("\n");
+      const index = figures.length;
+      figures.push({
+        html: '<figure class="latex-figure">' + imageHtml + captionHtml + '</figure>',
+        hasCaption: caption !== null
+      });
+      return "\n\n@@FIGURE_" + index + "@@\n\n";
+    }
+  );
+
+  protectedText = protectedText.replace(graphicsPattern, (match, options, path) => {
+    const index = images.length;
+    images.push(graphicToHtml(options, path, texUrl));
+    return "@@IMAGE_" + index + "@@";
+  });
+
+  return { text: protectedText, figures, images };
+}
+
+function restoreImageBlocks(html, protectedImages) {
+  return html.replace(/@@(FIGURE|IMAGE)_(\d+)@@/g, (match, kind, index) => {
+    const entry = kind === "FIGURE" ? protectedImages.figures[Number(index)]?.html
+      : protectedImages.images[Number(index)];
+    return entry ?? match;
+  });
+}
+
+function readFigureCaption(body) {
+  const match = /\\caption\*?\s*(?:\[[^\]]*\]\s*)?\{/.exec(body);
+  if (!match) return null;
+
+  const start = match.index + match[0].length;
+  let depth = 1;
+  for (let i = start; i < body.length; i++) {
+    if (body[i] === "\\") {
+      i++;
+      continue;
+    }
+    if (body[i] === "{") depth++;
+    if (body[i] === "}" && --depth === 0) return body.slice(start, i).trim();
+  }
+  return null;
+}
+
+function graphicToHtml(options, rawPath, texUrl) {
+  const path = rawPath.trim();
+  const name = path.split("/").pop() || "Image";
+  let url;
+  try {
+    url = new URL(path, texUrl);
+    if (!["http:", "https:"].includes(url.protocol)) throw new Error("Unsupported image URL");
+  } catch {
+    return '<span class="latex-image-error">' + escapeHtml("Invalid image path: " + path) + '</span>';
+  }
+
+  const width = graphicWidth(options || "");
+  const style = width ? ' style="width:' + escapeHtml(width) + '"' : "";
+  return '<img class="latex-image" src="' + escapeHtml(url.href) +
+    '" alt="' + escapeHtml(name) + '" loading="lazy" decoding="async"' + style + '>';
+}
+
+function graphicWidth(options) {
+  const match = /(?:^|,)\s*width\s*=\s*(\{[^{}]*\}|[^,]+)/.exec(options);
+  if (!match) return "";
+  const value = match[1].trim().replace(/^\{|\}$/g, "").trim();
+  const relative = /^(\d+(?:\.\d+)?|\.\d+)?\s*\\(?:textwidth|linewidth|columnwidth)$/.exec(value);
+  if (relative) {
+    const percent = Number(relative[1] || 1) * 100;
+    return Number.isFinite(percent) && percent > 0 ? Math.min(percent, 100) + "%" : "";
+  }
+  const absolute = /^(\d+(?:\.\d+)?|\.\d+)\s*(px|pt|cm|mm|in|em|rem|\\?%)$/.exec(value);
+  if (!absolute) return "";
+  const size = Number(absolute[1]);
+  return Number.isFinite(size) && size > 0 ? size + absolute[2].replace("\\", "") : "";
+}
+
 function latexTextToHtml(text, math) {
   const blocks = text
     .split(/\n\s*\n/)
@@ -125,6 +222,8 @@ function latexTextToHtml(text, math) {
 }
 
 function latexBlockToHtml(block, math) {
+  if (/^@@FIGURE_\d+@@$/.test(block)) return block;
+
   if (block.startsWith("\\section")) {
     return headingHtml(block, "section", "h2", math);
   }
