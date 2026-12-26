@@ -56,13 +56,14 @@ nav {
   gap: 24px;
 }
 
-.site-brand {
-  font-family: var(--serif);
-  font-size: clamp(19px, 2.2vw, 24px);
-  font-weight: bold;
+.site-header .site-brand,
+.site-header .site-brand:visited {
+  font-family: var(--sans);
+  font-size: clamp(17px, 2vw, 21px);
+  font-weight: 650;
   letter-spacing: -0.025em;
-  line-height: 1.25;
-  color: var(--white);
+  line-height: 1.35;
+  color: #ffffff;
   text-decoration: none;
 }
 
@@ -79,8 +80,12 @@ nav {
   text-decoration: none;
 }
 
-.nav-links a:hover, .site-brand:hover {
+.nav-links a:hover {
   text-decoration: underline;
+}
+
+.site-header .site-brand:hover {
+  color: #deebf5;
 }
 
 main {
