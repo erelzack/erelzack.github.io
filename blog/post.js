@@ -10,28 +10,33 @@ loadPost();
 
 async function loadPost() {
   if (!requestedSlug) {
-    showError("No post was selected.");
+    showError("No post was selected.", "Post not found");
     return;
   }
 
   try {
-    const postsResponse = await fetch("posts.json");
+    const postsResponse = await fetch("posts.json", { cache: "no-cache" });
 
     if (!postsResponse.ok) {
-      throw new Error("Could not load posts.json");
+      throw new Error("Could not load posts.json (" + postsResponse.status + ")");
     }
 
     const posts = await postsResponse.json();
+    if (!Array.isArray(posts)) {
+      throw new Error("posts.json must contain an array");
+    }
+
     const post = posts.find((item) => item.slug === requestedSlug);
 
     if (!post) {
-      throw new Error("Post was not found in posts.json");
+      showError("This post does not exist in posts.json.", "Post not found");
+      return;
     }
 
-    const texResponse = await fetch(post.file);
+    const texResponse = await fetch(post.file, { cache: "no-cache" });
 
     if (!texResponse.ok) {
-      throw new Error(`Could not load ${post.file}`);
+      throw new Error("Could not load " + post.file + " (" + texResponse.status + ")");
     }
 
     const tex = await texResponse.text();
@@ -42,17 +47,38 @@ async function loadPost() {
     postDate.textContent = post.date || parsedPost.date || "";
     postContent.innerHTML = parsedPost.html;
     postStatus.textContent = "";
-
-    if (window.MathJax) {
-      window.MathJax.typesetPromise([postContent]);
-    }
   } catch (error) {
-    showError("Could not load this post. Make sure it exists in posts.json and the .tex file path is correct.");
+    console.error("Could not load blog post:", error);
+    showError("Could not load this post. Check the connection and the post file, then try refreshing.");
+    return;
+  }
+
+  // The article is already visible; a delayed or unavailable math library
+  // must never be reported as a missing post.
+  await typesetPost();
+}
+
+async function typesetPost() {
+  try {
+    // The HTML creates this promise before its deferred MathJax script.
+    // DOMContentLoaded waits for that script to load or fail.
+    if (window.mathJaxScriptReady) await window.mathJaxScriptReady;
+
+    const mathJax = window.MathJax;
+    if (mathJax?.startup?.promise) await mathJax.startup.promise;
+
+    if (typeof mathJax?.typesetPromise !== "function") {
+      throw new Error("MathJax is unavailable");
+    }
+    await mathJax.typesetPromise([postContent]);
+  } catch (error) {
+    console.warn("Could not render equations:", error);
+    postStatus.textContent = "The post is loaded, but its equations could not be rendered. Try refreshing.";
   }
 }
 
-function showError(message) {
-  postTitle.textContent = "Post not found";
+function showError(message, title = "Could not load post") {
+  postTitle.textContent = title;
   postDate.textContent = "";
   postContent.innerHTML = "";
   postStatus.textContent = message;

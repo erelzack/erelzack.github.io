@@ -6,7 +6,12 @@
   <title>Blog Post | Scattering Bite-sized Physics</title>
   <link rel="stylesheet" href="../style.css?v=20261226-3">
   <script>
+    // Wait until the deferred external script has loaded (or failed).
+    window.mathJaxScriptReady = new Promise((resolve) => {
+      document.addEventListener("DOMContentLoaded", resolve, { once: true });
+    });
     window.MathJax = {
+      startup: { typeset: false },
       tex: {
         inlineMath: [["\\(", "\\)"], ["$", "$"]],
         displayMath: [["\\[", "\\]"], ["$$", "$$"]],
@@ -42,6 +47,6 @@
     <p>&copy; 2026 Erel Zack</p>
   </footer>
 
-  <script src="post.js"></script>
+  <script src="post.js?v=20261230-1"></script>
 </body>
 </html>
