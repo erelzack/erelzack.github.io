@@ -33,15 +33,15 @@ What I want to explore is how those Newtonian Era objects behave for
 some simple cases we can theoretically test, and then compare them
 to more modern results. I think it is a fascinating topic, albeit
 I'm not related to astrophysics or relativity in any much sense, the
-beautiful subject of general relativity, at least it's tools, appears
+beautiful subject of general relativity, at least its tools, appears
 even in the seemingly far away topic of quantum entanglement, which
 I'm currently interested in, and thus I consider this topic even more
-interesting per say.
+interesting per se.
 
 \section{Classical Dark Stars}
 
 A dark star is some star, which is a heavy spherical object for our
-model, so first, it emits light through it's nuclear fuel, 
+model, so first, it emits light through its nuclear fuel, 
 which ends up to be emitted from its surface; and secondly
 it traps the light particles.\\
 The ancient times did not put much emphasis on understanding the emission
@@ -56,16 +56,16 @@ Where $r$ is the distance from the center of the star and $G$ is
 some constant, $M$ is the mass of the star.
 
 What we want to know is if a light ray is shot from the surface of
-the star, at which radius of the star will it be pooled back and wont
+the star, at which radius of the star will it be pulled back and won't
 reach infinitely far away?
 
 As we know today, it cannot be described classically, since special
 relativity demands that light has no mass.
 
 Using this ignorance, if the light ray, or anything else travels at
-speed $c$ or less wont be able to escape at a critical radius, we
-use energy conservation to see at which radius any object (which cant
-be faster then light), cant escape to infinity:
+speed $c$ or less won't be able to escape at a critical radius, we
+use energy conservation to see at which radius any object (which can't
+be faster than light), can't escape to infinity:
 \begin{align*}
 E_{\infty}=0=mU(R & \to\infty)+=\frac{1}{2}mc^{2}+mU(R_{crit})=E_{R_{crit}}\\
 0+ & \frac{GM}{R_{crit}}m=\frac{1}{2}mc^{2}\\
@@ -74,41 +74,57 @@ E_{\infty}=0=mU(R & \to\infty)+=\frac{1}{2}mc^{2}+mU(R_{crit})=E_{R_{crit}}\\
 
 This is a critical radius of this star, for any value less or equal
 to it, anything not bypassing the speed of light is confined to some
-radius less then infinity which cant be observed by some observer
-far enough. And not so by incident, it is also named the Schwartzschild
+radius less than infinity which can't be observed by some observer
+far enough. And not so by incident, it is also named the Schwarzschild
 radius in the modern context, which appears in Black Holes.
 
 \includegraphics[width=0.5\textwidth]{images/illustration1.png}
 
 \section{Moving things nearby}
 
-OK, so light cant escape from the surface to infinity, and light behaves
+OK, so light can't escape from the surface to infinity, and light behaves
 completely unlike special relativity, it has a mass, it can accelerate,
 slow down etc.
 
 So what experiment might be very useful? throwing things at our star.
 
 We take an object of some mass and throw it towards the dark star,
-and imagine that it is directed a little distorted towards it's center,
+and imagine that it is directed a little distorted towards its center,
 so it has angular momentum, therefore it will take some form of hyperbola
-trajectory if it has enough energy to unbound, or will take an ellipse
+trajectory if it has enough energy to become unbound, or will take an ellipse
 or circular trajectory if bound.
 
 This is the Newtonian expected normal result. But the actual universe
 would be hard to understand like so if we look at this observation
 alone.
 
-The equations of motions of a nearby body go as follows (for the reduced
-mass $\mu=\frac{m\cdot M}{M+m}$
+The equations of motion of a nearby body go as follows (for the reduced
+mass $\mu=\frac{m\cdot M}{M+m}$):
 \[
-\mathcal{L}(r,\dot{r},\theta,\dot{\theta})=\frac{1}{2}\mu(\dot{r}^{2}+r^{2}\dot{\theta}^{2})+\frac{GM\mu}{r}=\frac{1}{2}\mu\dot{r}^{2}-\frac{L^{2}}{2\mu r^{2}}+\frac{GM\mu}{r}=T-U_{eff}
+\mathcal{L}(r,\dot{r},\theta,\dot{\theta})=\frac{1}{2}\mu(\dot{r}^{2}+r^{2}\dot{\theta}^{2})+\frac{GMm}{r}
 \]
 
-This gives elliptical orbits for bound energies $T<U_{eff}$.
+Since $L=\mu r^{2}\dot{\theta}$ is conserved, we can write the reduced
+Lagrangian (the Routhian)
+\[
+\mathcal{R}=\mathcal{L}-L\dot{\theta}=\frac{1}{2}\mu\dot{r}^{2}-U_{eff}(r)
+\]
+where
+\[
+U_{eff}(r)=\frac{L^{2}}{2\mu r^{2}}-\frac{GMm}{r}
+\]
 
-For a light ray coming with $T\geq U_{eff}$ meaning with a velocity
-$v\geq\sqrt{\frac{2GM}{r}-\frac{L^{2}}{\mu^{2}r^{2}}}$ and bypasses
-the star, it will swing Hyperbolically.
+The total energy is then
+\[
+E=\frac{1}{2}\mu\dot{r}^{2}+U_{eff}(r)
+\]
+
+This gives elliptical orbits for bound energies $E<0$ (including circular
+orbits), and a parabolic orbit for $E=0$.
+
+For a light ray coming with $E>0$, meaning in the approximation $M\gg m$
+that its total speed is $v>\sqrt{\frac{2GM}{r}}$, if it bypasses
+the star, it will swing hyperbolically.
 
 \includegraphics[width=0.5\textwidth]{images/illustration2.png}
 
@@ -127,7 +143,7 @@ An equivalent saying is
 \text{if we join two thermodynamic systems, each in equilibrium with itself, the total entropy of the system will be equal or increase}
 \]
 
-Suppose our system absorbs heat, meaning it's internal energy will
+Suppose our system absorbs heat, meaning its internal energy will
 rise by the first law:
 \[
 \Delta E=\delta Q-\delta W
@@ -145,7 +161,7 @@ formulation:
 
 For a thermal equilibrium system with irreversible entropy change $dS_{irr}$.
 
-But now notice a fun fact, if the entropy of the star has rised, an
+But now notice a fun fact, if the entropy of the star has risen, an
 outside observer, say Alex, looking from far away at the star, will
 see no information lost to the star.
 
@@ -160,16 +176,16 @@ r_{info}= & \frac{RR_{c}}{R_{c}-R}=\frac{R}{1-\frac{R}{R_{c}}}
 
 Therefore Alex will observe from a distance $r>r_{info}$ and will see no
 light, meaning if Alex wanted to verify the second law of thermodynamics
-he wouldnt be able to do it because the entropy is confined to the
+he wouldn't be able to do it because the entropy is confined to the
 information radius, lets show it, suppose an object of mass $\tilde{m}$
-is launched onto the information radius that Alex cant observe, then
+is launched onto the information radius that Alex can't observe, then
 in his frame:
 \[
 S_{Alex}=S_{universe}-S_{\tilde{m}}
 \]
 
 Where $S_{universe}$ is the entropy Alex can observe in the universe
-before absorbtion of the mass in the information radius of the Dark star, meaning Alex cant verify 
+before absorption of the mass in the information radius of the Dark star, meaning Alex can't verify 
 that of the universe is increased.
 
 \includegraphics[width=0.5\textwidth]{images/illustration3.png}
@@ -226,21 +242,21 @@ paradox.
 
 One assumption that I've also come to doubt, is the internal energy of the systems of the stars, assuming in general
 \[
-\delta U_{DS} > 0, \delta U_{S} < 0 
+dU_{DS} > 0, dU_{S} < 0 
 \]
 Which is the general process possible for the one way exchange of radiation. \\
 What we also assume is that $ dN = 0, dW = 0$ during the whole thermodynamic process. \\
 For two different stars, we obtain the entropy change
 \[
-\Delta S_{universe} = \frac{\delta U_{DS}}{T_{DS}} + \frac{\delta U_{S}}{T_{S}} 
+\Delta S_{universe} = \frac{dU_{DS}}{T_{DS}} + \frac{dU_{S}}{T_{S}} 
 \]
 
 From this expression we can understand that our "physical" can be chosen with temperature large enough relative to the cold star and the paradox will still hold:
 \[ 
-\frac{T_S}{T_{DS}} < \frac{-\delta U_S}{\delta U_{DS}}
+\frac{T_S}{T_{DS}} < \frac{-dU_S}{dU_{DS}}
 \]
 
 We can approximate the internal energies ratio using the kinetic energy, which is proportional to velocity squared of the light particles spit out from them.
 This turns out to solve the paradox even more generally, \\
-The temperature of the dark stars would rise pretty quickly since it only absorbs light and maintains its own light particles, meaning it's temperature will rise pretty fast.
+The temperature of the dark stars would rise pretty quickly since it only absorbs light and maintains its own light particles, meaning its temperature will rise pretty fast.
 \end{document}
